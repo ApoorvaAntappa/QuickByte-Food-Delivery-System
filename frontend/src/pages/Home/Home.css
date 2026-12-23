@@ -1,0 +1,36 @@
+.home{
+
+    width:100%;
+
+}
+
+
+.section{
+
+    padding:50px 70px;
+
+}
+
+
+
+.section h2{
+
+    font-size:32px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.card-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+
+    gap:30px;
+
+}
