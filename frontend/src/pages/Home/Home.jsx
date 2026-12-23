@@ -1,101 +1,155 @@
+import { useState } from "react";
+
+
 import Hero from "../../components/Hero/Hero";
 import Category from "../../components/Category/Category";
+import SearchBar from "../../components/SearchBar/SearchBar";
 
 import RestaurantCard from "../../components/RestaurantCard/RestaurantCard";
 import FoodCard from "../../components/FoodCard/FoodCard";
 
+
 import { restaurants, foods } from "../../data/dummyData";
 
+
 import "./Home.css";
+
 
 
 function Home(){
 
 
-    return(
-
-        <div className="home">
-
-
-            <Hero/>
-
-
-            <Category/>
+const [searchTerm,setSearchTerm]=useState("");
 
 
 
-            <section className="section">
+const filteredRestaurants = restaurants.filter((restaurant)=>
 
+restaurant.name
+.toLowerCase()
+.includes(searchTerm.toLowerCase())
 
-                <h2>
-                    Popular Restaurants
-                </h2>
-
-
-                <div className="card-container">
-
-
-                {
-                    restaurants.map((restaurant)=>(
-
-                        <RestaurantCard
-
-                        key={restaurant.id}
-
-                        restaurant={restaurant}
-
-                        />
-
-                    ))
-                }
-
-
-                </div>
-
-
-            </section>
+);
 
 
 
+const filteredFoods = foods.filter((food)=>
 
-            <section className="section">
+food.name
+.toLowerCase()
+.includes(searchTerm.toLowerCase())
 
-
-                <h2>
-                    Popular Food
-                </h2>
-
-
-
-                <div className="card-container">
+);
 
 
-                {
-                    foods.map((food)=>(
 
-                        <FoodCard
+return(
 
-                        key={food.id}
-
-                        food={food}
-
-                        />
-
-                    ))
-                }
+<div className="home">
 
 
-                </div>
+<Hero/>
 
 
-            </section>
+<SearchBar
+
+searchTerm={searchTerm}
+
+setSearchTerm={setSearchTerm}
+
+/>
 
 
-        </div>
 
-    );
+<Category/>
+
+
+
+<section className="section">
+
+
+<h2>
+Popular Restaurants
+</h2>
+
+
+
+<div className="card-container">
+
+
+{
+
+filteredRestaurants.map((restaurant)=>(
+
+
+<RestaurantCard
+
+key={restaurant.id}
+
+restaurant={restaurant}
+
+/>
+
+
+))
 
 }
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section className="section">
+
+
+<h2>
+Popular Food
+</h2>
+
+
+
+<div className="card-container">
+
+
+{
+
+filteredFoods.map((food)=>(
+
+
+<FoodCard
+
+key={food.id}
+
+food={food}
+
+/>
+
+
+))
+
+}
+
+
+</div>
+
+
+</section>
+
+
+
+</div>
+
+);
+
+
+}
+
 
 
 export default Home;
