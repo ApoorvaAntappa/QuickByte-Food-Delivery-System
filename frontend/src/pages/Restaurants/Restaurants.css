@@ -1,0 +1,29 @@
+.restaurants-page{
+
+    padding:50px 70px;
+
+}
+
+
+
+.restaurants-page h1{
+
+    font-size:36px;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.restaurant-list{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+
+    gap:30px;
+
+}

@@ -1,39 +1,56 @@
 import "./RestaurantCard.css";
 
+import { Link } from "react-router-dom";
+
 
 function RestaurantCard({restaurant}){
 
 
-return(
+    return(
 
-<div className="restaurant-card">
-
-
-<img 
-src={restaurant.image}
-alt={restaurant.name}
-/>
+        <div className="restaurant-card">
 
 
-<h3>
-{restaurant.name}
-</h3>
+            <img
+
+            src={restaurant.image}
+
+            alt={restaurant.name}
+
+            />
 
 
-<p>
-⭐ {restaurant.rating}
-</p>
+            <h3>
+                {restaurant.name}
+            </h3>
 
 
-<p>
-{restaurant.cuisine}
-</p>
+            <p>
+                ⭐ {restaurant.rating}
+            </p>
 
 
-</div>
+            <p>
+                {restaurant.cuisine}
+            </p>
 
-);
 
+            <Link
+
+            to={`/restaurant/${restaurant.id}`}
+
+            className="view-btn"
+
+            >
+
+            View Menu
+
+            </Link>
+
+
+        </div>
+
+    );
 
 }
 
